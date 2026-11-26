@@ -1,0 +1,12 @@
+## Task 4 – SQLite Shell Tour
+
+Completed a hands-on tour of the SQLite command-line shell using a temporary database.
+
+Deliverables:
+- `tour-commands.sql` – commands used for the tour.
+- `shell-tour.txt` – captured schema and query output.
+- `tour.sql` – SQL dump containing the table definition and sample data.
+
+The temporary database `tour.db` is local and should not be committed to Git.
+
+**Reflection:** I found `.schema` the most useful dot-command because it shows a table's structure, including its columns and data types. This helps me understand the database before writing SQL queries.

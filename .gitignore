@@ -1,0 +1,17 @@
+﻿
+.venv/
+__pycache__/
+*.py[cod]
+.env
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb*
+*.wal
+*.tmp/
+
+Module06a/*.parquet
+Module06a/*.csv
+Module06a/*.db

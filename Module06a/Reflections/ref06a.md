@@ -1,0 +1,3 @@
+# Module 06a Reflection
+
+This module helped me understand why DuckDB and Parquet are useful for analytical workloads. My benchmark showed that DuckDB was much faster than SQLite for both dashboard and monthly aggregation queries on 2 million rows. Parquet also reduced storage requirements, and Zstandard compression reduced the file size further from 2.40 MB to 1.41 MB. However, SQLite performed much better for single-row inserts and point lookups. This showed me that choosing a database depends on the workload rather than simply choosing the fastest technology. I would use SQLite for operational transactions and DuckDB with compressed Parquet for analytical reporting. I also learned that data refreshes need validation to prevent stale or incomplete reports.
