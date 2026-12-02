@@ -15,3 +15,7 @@ __pycache__/
 Module06a/*.parquet
 Module06a/*.csv
 Module06a/*.db
+
+# Module06b session benchmark files
+Module06b/sessions*
+
