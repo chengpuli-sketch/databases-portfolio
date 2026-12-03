@@ -49,3 +49,9 @@ I will document my own work and link to relevant projects completed by my classm
 - SQL
 - Git and GitHub
 - Python (where applicable)
+
+## Peer Repositories & Collaborators
+
+- *Pod Teammates:*
+  1. *Anshpreet Singh* (Student ID: 50232543) — [GitHub Portfolio](https://github.com/singhanshpreet269/databases-portfolio-ap)
+   2. *Smit Vekariya* (Student ID: 50217696) — [GitHub Portfolio] (https://github.com/smitvekariyaa-code/databases-portfolio.git)
