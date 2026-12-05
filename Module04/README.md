@@ -1,98 +1,139 @@
-# Module 4 – Data Integrity, Constraints & Edge Triggers
+# Module 04 — Data Integrity, Constraints & Edge Triggers
 
-## Project Overview
+[← Back to Portfolio Overview](../README.md) | [Previous: Module 03](../Module03/README.md) | [Next: Module 05](../Module05/README.md)
 
-This module explores how SQLite can enforce data integrity and business rules directly at database level.
+## 🎯 Learning Goals & Proof Links
 
-The project simulates an edge data gateway that collects sensor readings from industrial machines.
+By completing this module, I learned how to enforce data integrity in SQLite, ingest sensor data reliably, implement database triggers, and control read-only access to database information.
 
-## Learning Objectives
+### 1. Enforce data integrity using database constraints
 
-- Enforce data integrity using SQLite constraints.
-- Use STRICT tables and generated columns.
-- Prevent duplicate records using UPSERT.
-- Import CSV data using Python and SQLite.
-- Use triggers for automatic alarms and audit logging.
-- Explore database views and read-only connections.
+Understand how SQLite uses `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY`, and `STRICT` tables to protect data.
 
-## Project Structure
+**Proof Links:**
+- [Task 1 — Data Integrity Notes](./task1-notes.md)
+- [Task 1 — SQL Constraint Tests](./task1.sql)
+- [Database Setup](./setup.sql)
 
-```text
-Module04/
-│
-├── setup.sql
-├── edge.db
-├── task1.sql
-├── task1-notes.md
-├── task2.sql
-├── task2-notes.md
-├── readings.csv
-├── ingest.py
-├── task3.sql
-├── task3-notes.md
-├── task4.sql
-├── task4-notes.md
-├── README.md
-└── Reflections/
-    └── ref04.md
-```
+### 2. Implement reliable data ingestion using UPSERT
 
-## Task 1 – Data Integrity Constraints
+Use Python CSV processing, parameterized SQL, `executemany()`, and `ON CONFLICT DO UPDATE` to prevent duplicate sensor readings.
 
-Implemented and tested:
+**Proof Links:**
+- [Task 2 — UPSERT Notes](./task2-notes.md)
+- [Task 2 — SQL UPSERT Script](./task2.sql)
+- [Python CSV Ingestion Script](./ingest.py)
+- [Sensor Readings CSV](./readings.csv)
 
-- PRIMARY KEY
-- NOT NULL
-- UNIQUE
-- CHECK
-- FOREIGN KEY
-- STRICT tables
-- Generated columns
+**Measured result:**
+- CSV records imported: 4
+- Total readings after first import: 5
+- Total readings after repeated import: 5
 
-Invalid records were rejected by SQLite.
+### 3. Implement triggers and audit logging
 
-## Task 2 – UPSERT and Python Ingestion
+Create automatic database actions to detect high vibration readings and record changes to existing sensor readings.
 
-Created a unique index on `(sensor_id, ts)`.
+**Proof Links:**
+- [Task 3 — Trigger and Audit Notes](./task3-notes.md)
+- [Task 3 — SQL Trigger Implementation](./task3.sql)
+- [Reflection — Module 04](./Reflections/ref04.md)
 
-Used `ON CONFLICT DO UPDATE` to prevent duplicate readings.
+**Measured result:**
+- A vibration reading of 2.7 mm/s automatically generated an alarm.
+- Updating the reading from 2.7 to 1.4 recorded the old and new values in the audit table.
 
-Created a Python ingestion script using:
+### 4. Understand database views and read-only access
 
-- `csv`
-- `sqlite3`
-- `executemany()`
+Create a summarized machine health view and test how SQLite prevents modifications through read-only connections.
 
-Repeated CSV imports did not create duplicate records.
+**Proof Links:**
+- [Task 4 — Access Control Notes](./task4-notes.md)
+- [Task 4 — SQL View Implementation](./task4.sql)
+- [SQLite Edge Database](./edge.db)
 
-## Task 3 – Triggers and Audit Logging
+**Measured result:**
+- SELECT query successfully returned 6 readings.
+- DELETE operation was rejected with `attempt to write a readonly database`.
 
-Created two triggers:
+### 5. Compare SQLite trigger execution timing
 
-1. `trg_vib_alarm`: automatically records vibration readings above 2.0 mm/s.
-2. `trg_reading_audit`: records old and new values when a reading is updated.
+Understand the differences between `BEFORE INSERT`, `AFTER INSERT`, and `INSTEAD OF INSERT` triggers.
 
-## Task 4 – Access Control
+**Proof Links:**
+- [Task 5 — Trigger Timing Notes](./task5-notes.md)
+- [Task 5 — SQL Trigger Experiments](./task5.sql)
 
-Created a `machine_health` view to summarize sensor readings.
+**Measured result:**
+- BEFORE and AFTER triggers both logged the inserted value of 25.5.
+- INSTEAD OF INSERT transformed an incoming value of 10.0 into 20.0 in the underlying table.
 
-Tested read-only connections using SQLite URI mode:
+---
 
-`mode=ro`
+## 📦 Artifacts & Stretchers
 
-SELECT queries succeeded, while DELETE operations were rejected.
+### Core SQL Scripts
 
-## Technologies Used
+- [setup.sql — Database Schema](./setup.sql)
+- [task1.sql — Data Integrity Constraints](./task1.sql)
+- [task2.sql — UPSERT and Conflict Handling](./task2.sql)
+- [task3.sql — Triggers and Audit Logging](./task3.sql)
+- [task4.sql — Views and Access Control](./task4.sql)
+- [task5.sql — Trigger Timing Experiments](./task5.sql)
 
-- SQLite
-- SQL
-- Python
-- CSV
-- Visual Studio Code
-- PowerShell
+### Python & CSV Ingestion
 
-## Key Takeaways
+- [ingest.py — Python Batch Ingestion](./ingest.py)
+- [readings.csv — Sensor Reading Data](./readings.csv)
 
-This project demonstrates how database-level constraints, UPSERT operations, triggers, audit logging, views, and read-only connections can improve data reliability and protect data integrity in an edge computing environment.
+### Documentation & Reflection
 
-See `Reflections/ref04.md` for the learning reflection.
+- [Task 1 Notes](./task1-notes.md)
+- [Task 2 Notes](./task2-notes.md)
+- [Task 3 Notes](./task3-notes.md)
+- [Task 4 Notes](./task4-notes.md)
+- [Task 5 Notes](./task5-notes.md)
+- [Module 04 Reflection](./Reflections/ref04.md)
+
+### Database
+
+- [edge.db — SQLite Edge Database](./edge.db)
+
+---
+
+## 📊 Key Results
+
+| Experiment | Result |
+|---|---|
+| CHECK constraint | Rejected value 9000 |
+| STRICT table | Rejected text `'hot'` in REAL column |
+| FOREIGN KEY | Rejected non-existent sensor ID 99 |
+| UNIQUE constraint | Rejected duplicate machine and metric |
+| UPSERT | Repeated CSV import did not increase reading count |
+| Vibration trigger | Created alarm for 2.7 mm/s |
+| Audit trigger | Recorded old value 2.7 and new value 1.4 |
+| Read-only connection | Allowed SELECT and rejected DELETE |
+| INSTEAD OF INSERT | Transformed 10.0 into 20.0 |
+
+---
+
+## 💡 Key Takeaways
+
+- Data integrity should be enforced at database level, not only in application code.
+- `STRICT` tables and constraints help prevent invalid data from entering the database.
+- UPSERT and unique indexes make repeated data ingestion safer.
+- Python's `executemany()` supports efficient batch insertion.
+- Triggers can automatically enforce business rules and maintain audit trails.
+- Views provide controlled and summarized access to database information.
+- SQLite read-only connections and file permissions provide basic access control.
+- Different trigger timings serve different purposes: BEFORE for pre-insert actions, AFTER for post-insert actions, and INSTEAD OF for view operations.
+
+---
+
+## 🔗 Related Modules
+
+- [Module 02 — Data Contracts & Reading Legacy Schemas](../Module02/README.md)
+- [Module 03 — LLM-Assisted SQL and Query Profiling](../Module03/README.md)
+- [Module 05 — Normalization vs. Denormalization](../Module05/README.md)
+- [Module 06a — Analytical Engine](../Module06a/README.md)
+- [Module 06b — Polyglot Persistence & the Decision](../Module06b/README.md)
